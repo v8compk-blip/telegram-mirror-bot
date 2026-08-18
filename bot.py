@@ -13,7 +13,7 @@ SOURCE = -1004465512265
 TARGET = -1004376531146
 
 PHONE = '923399441990'
-OTP = '88373'  # ⚠️ Naya OTP daalna (Telegram se)
+OTP = '20960'  # ⚠️ Naya OTP daalna (Telegram se)
 
 client = TelegramClient('session', API_ID, API_HASH)
 sent_ids = set()
