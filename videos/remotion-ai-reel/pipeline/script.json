@@ -1,0 +1,27 @@
+{
+  "voice": "ur-PK-AsadNeural",
+  "rate": "+0%",
+  "pitch": "+0Hz",
+  "gap": 0.5,
+  "scenes": [
+    {"id": "night", "roman": "Main so raha tha, aur mera AI raat bhar kaam karta raha.",
+     "urdu": "میں سو رہا تھا، اور میرا اے آئی رات بھر کام کرتا رہا۔"},
+    {"id": "scan", "roman": "Sab se pehle isne sau se zyada trending reels scan kin.",
+     "urdu": "سب سے پہلے اس نے سو سے زیادہ ٹرینڈنگ ریلز اسکین کیں۔"},
+    {"id": "breakdown", "roman": "Phir har viral reel ka hook, pacing aur captions note kiye.",
+     "urdu": "پھر ہر وائرل ریل کا ہُک، پیسنگ اور کیپشنز نوٹ کیے۔"},
+    {"id": "script", "roman": "Uske baad meri style mein teen naye scripts likh diye.",
+     "urdu": "اس کے بعد میری اسٹائل میں تین نئے اسکرپٹس لکھ دیے۔"},
+    {"id": "rehook", "roman": "Lekin asli kamaal abhi baaqi hai!",
+     "urdu": "لیکن اصلی کمال ابھی باقی ہے!"},
+    {"id": "edit", "roman": "Voiceover, visuals, captions aur sound effects, sab khud jod diye.",
+     "urdu": "وائس اوور، وژولز، کیپشنز اور ساؤنڈ ایفیکٹس، سب خود جوڑ دیے۔"},
+    {"id": "morning", "roman": "Subah uthte hi phone pe teen reels ready thi.",
+     "urdu": "صبح اٹھتے ہی فون پہ تین ریلز ریڈی تھیں۔"},
+    {"id": "week", "roman": "Ek hafte mein ikkees reels, aur editing zero.",
+     "urdu": "ایک ہفتے میں اکیس ریلز، اور ایڈیٹنگ زیرو۔"},
+    {"id": "cta", "roman": "Ye setup chahiye? REEL comment karo, link DM mein milega.",
+     "urdu": "یہ سیٹ اپ چاہیے؟ ریل کمنٹ کرو، لنک ڈی ایم میں ملے گا۔"}
+  ],
+  "highlight": ["AI", "sau", "viral", "hook,", "teen", "asli", "kamaal", "sab", "ready", "ikkees", "zero.", "REEL"]
+}
