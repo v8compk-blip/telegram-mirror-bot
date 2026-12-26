@@ -1,6 +1,6 @@
 """Script -> per-scene Urdu TTS (Edge neural voice), word timings, mouth envelope, SFX, final mix.
 Writes public/voice_mix.wav and src/timeline.json.   python3 pipeline/build_audio.py"""
-import asyncio, json, os, ssl, subprocess, random, re, wave
+import asyncio, json, os, ssl, subprocess, random, re, sys, wave
 import numpy as np
 import edge_tts, edge_tts.network as _n, edge_tts.communicate as _c
 from scipy.signal import butter, sosfilt
@@ -10,8 +10,12 @@ if os.path.exists("/root/.ccr/ca-bundle.crt"):
     _ctx = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt"); _n.SSL_CTX = _ctx; _c.SSL_CTX = _ctx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CACHE = os.path.join(ROOT, "pipeline", "cache"); os.makedirs(CACHE, exist_ok=True)
-S = json.load(open(os.path.join(ROOT, "pipeline", "script.json")))
+# usage: build_audio.py [name]  -> pipeline/<name>.json, public/<name>_mix.wav, src/<name>_timeline.json
+NAME = sys.argv[1] if len(sys.argv) > 1 else None
+CACHE = os.path.join(ROOT, "pipeline", "cache", *( [NAME] if NAME else [])); os.makedirs(CACHE, exist_ok=True)
+S = json.load(open(os.path.join(ROOT, "pipeline", f"{NAME or 'script'}.json")))
+WAV = os.path.join(ROOT, "public", f"{NAME}_mix.wav" if NAME else "voice_mix.wav")
+TL = os.path.join(ROOT, "src", f"{NAME}_timeline.json" if NAME else "timeline.json")
 SR, FPS, LEAD, TAIL = 48000, 30, 0.35, 1.2
 random.seed(3); rng = np.random.default_rng(3)
 
@@ -113,17 +117,17 @@ for i, s in enumerate(scenes):
     for w in s["words"]:
         if w["w"].strip(",.!?") in [h.strip(",.!?") for h in S["highlight"]]:
             put(sfx, pop(), w["s"], 0.16); events.append(("pop", w["s"]))
-    if s["id"] == "rehook": put(sfx, boom(), s["start"] - 0.05, 0.35)
-    if s["id"] in ("scan", "edit", "week"):   # ticks while counters run
+    if s["id"] == S.get("boom", "rehook"): put(sfx, boom(), s["start"] - 0.05, 0.35)
+    if s["id"] in S.get("ticks", ["scan", "edit", "week"]):   # ticks while counters run
         for k in range(12): put(sfx, tick(), s["start"] + 0.3 + k * 0.16, 0.05)
 
 mix = voice * 1.0 + sfx
 mix = mix[: int(total * SR)]
 mix *= 0.89 / (np.abs(mix).max() + 1e-9)
 pcm = (np.clip(mix, -1, 1) * 32767).astype(np.int16)
-with wave.open(os.path.join(ROOT, "public", "voice_mix.wav"), "wb") as w:
+with wave.open(WAV, "wb") as w:
     w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
 
 json.dump(dict(fps=FPS, durationInFrames=nf, total=total, scenes=scenes, mouth=[round(float(v), 3) for v in env],
-               highlight=S["highlight"]), open(os.path.join(ROOT, "src", "timeline.json"), "w"), ensure_ascii=False)
+               highlight=S["highlight"]), open(TL, "w"), ensure_ascii=False)
 print("total", round(total, 2), "s,", nf, "frames")

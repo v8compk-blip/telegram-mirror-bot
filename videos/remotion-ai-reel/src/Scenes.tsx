@@ -5,7 +5,7 @@ import { Icon } from "./Icons";
 
 export type LW = { w: string; s: number; e: number }; // word times in local frames
 export type SceneProps = { dur: number; words: LW[] };
-const wAt = (words: LW[], i: number, fallback = 0) => (words[Math.min(i, words.length - 1)]?.s ?? fallback);
+export const wAt = (words: LW[], i: number, fallback = 0) => (words[Math.min(i, words.length - 1)]?.s ?? fallback);
 
 // ---------------------------------------------------------------- shared pieces
 // vertical stage between the captions and the host: content is centred in it
@@ -14,7 +14,7 @@ export const Stage: React.FC<{ children: React.ReactNode }> = ({ children }) => 
     alignItems: "center", justifyContent: "center", gap: 30 }}>{children}</div>
 );
 
-const cardStyle = (f: number, dur: number, dark = false, at = 0): React.CSSProperties => {
+export const cardStyle = (f: number, dur: number, dark = false, at = 0): React.CSSProperties => {
   const s = enter(f, at, 16);
   const out = clamp(f, dur - 8, dur, 0, 1);
   return {
@@ -26,12 +26,12 @@ const cardStyle = (f: number, dur: number, dark = false, at = 0): React.CSSPrope
   };
 };
 
-const CardWrap: React.FC<{ children: React.ReactNode; dur: number; dark?: boolean }> = ({ children, dur, dark }) => {
+export const CardWrap: React.FC<{ children: React.ReactNode; dur: number; dark?: boolean }> = ({ children, dur, dark }) => {
   const f = useCurrentFrame();
   return <Stage><div style={cardStyle(f, dur, dark)}>{children}</div></Stage>;
 };
 
-const Pill: React.FC<{ text: string; bg: string; color: string; size?: number; icon?: string }> = ({ text, bg, color, size = 26, icon }) => (
+export const Pill: React.FC<{ text: string; bg: string; color: string; size?: number; icon?: string }> = ({ text, bg, color, size = 26, icon }) => (
   <span style={{ display: "inline-flex", alignItems: "center", gap: 8, background: bg, color, fontWeight: 700, fontSize: size,
     padding: "8px 20px", borderRadius: 999, letterSpacing: 1 }}>
     {icon && <Icon name={icon} size={size} color={color} stroke={3} />}{text}

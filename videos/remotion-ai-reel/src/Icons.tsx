@@ -24,6 +24,8 @@ const P: Record<string, React.ReactNode> = {
   phone: <><rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" /></>,
   doc: <><path d="M6 2h9l5 5v15H6z" /><path d="M14 2v6h6M9 13h8M9 17h6" /></>,
   bell: <path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4" />,
+  bookmark: <path d="M6 3h12v18l-6-4-6 4z" />,
+  image: <><rect x="3" y="4" width="18" height="16" rx="2" /><circle cx="9" cy="10" r="2" /><path d="M21 17l-5-5-9 8" /></>,
 };
 
 export const Icon: React.FC<{ name: string; size?: number; color?: string; stroke?: number; fill?: string }> = ({

@@ -1,0 +1,27 @@
+{
+  "voice": "ur-PK-AsadNeural",
+  "rate": "+4%",
+  "pitch": "+0Hz",
+  "gap": 0.4,
+  "boom": "rehook",
+  "ticks": ["hook", "perplexity"],
+  "scenes": [
+    {"id": "hook", "roman": "Ye paanch free AI tools aapka ghanton ka kaam minton mein kar denge.",
+     "urdu": "یہ پانچ فری اے آئی ٹولز آپ کا گھنٹوں کا کام منٹوں میں کر دیں گے۔"},
+    {"id": "chatgpt", "roman": "Number ek, ChatGPT. Script, caption aur email, seconds mein likh deta hai.",
+     "urdu": "نمبر ایک، چیٹ جی پی ٹی۔ اسکرپٹ، کیپشن اور ای میل، سیکنڈز میں لکھ دیتا ہے۔"},
+    {"id": "removebg", "roman": "Number do, remove bg. Ek click mein photo ka background gayab.",
+     "urdu": "نمبر دو، ریموو بی جی۔ ایک کلک میں فوٹو کا بیک گراؤنڈ غائب۔"},
+    {"id": "capcut", "roman": "Number teen, CapCut. Auto captions se video pe subtitles khud lag jate hain.",
+     "urdu": "نمبر تین، کیپ کٹ۔ آٹو کیپشنز سے ویڈیو پہ سب ٹائٹلز خود لگ جاتے ہیں۔"},
+    {"id": "rehook", "roman": "Lekin aakhri do tools sab se kamaal hain!",
+     "urdu": "لیکن آخری دو ٹولز سب سے کمال ہیں!"},
+    {"id": "perplexity", "roman": "Number chaar, Perplexity. Sawal poocho, jawab source ke saath milta hai.",
+     "urdu": "نمبر چار، پرپلیکسٹی۔ سوال پوچھو، جواب سورس کے ساتھ ملتا ہے۔"},
+    {"id": "notebooklm", "roman": "Number paanch, NotebookLM. Apni PDF do, aur ye usse podcast bana deta hai.",
+     "urdu": "نمبر پانچ، نوٹ بک ایل ایم۔ اپنی پی ڈی ایف دو، اور یہ اس سے پوڈکاسٹ بنا دیتا ہے۔"},
+    {"id": "cta", "roman": "Save kar lo, aur TOOLS comment karo, saare links DM mein milenge.",
+     "urdu": "سیو کر لو، اور ٹولز کمنٹ کرو، سارے لنکس ڈی ایم میں ملیں گے۔"}
+  ],
+  "highlight": ["paanch", "free", "minton", "ChatGPT.", "seconds", "click", "gayab.", "CapCut.", "khud", "kamaal", "Perplexity.", "source", "NotebookLM.", "podcast", "TOOLS"]
+}
